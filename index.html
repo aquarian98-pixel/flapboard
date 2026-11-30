@@ -222,6 +222,7 @@ const P={
 '미니 칵테일':['WWWWWWW','.WMMBW.','..WMW..','...W...','..WWW..'],
 '미니 에스프레소 마티니':['WWBWBWW','.BBBBB.','..BBB..','...W...','..WWW..'],
 '태극':['.......BBBBBBBBB.......','....BBBBBBBBBBBBBBB....','..BBBBBBBBBBBBBBBBBBB..','.BBBBBBBBBBBBMMMMMMMMB.','BBBBBBBBBBBBMMMMMMMMMMB','BBBBBBBBBBBBMMMMMMMMMMM','MBBBBBBBBBBMMMMMMMMMMMM','.MBBBBBBBBMMMMMMMMMMMM.','..MMMMMMMMMMMMMMMMMMM..','....MMMMMMMMMMMMMMM....','.......MMMMMMMMM.......'],
+'중간 태극':['......BBBBB......','...BBBBBBBBBBB...','.BBBBBBBBBBBMMBB.','BBBBBBBBBMMMMMMMB','BBBBBBBBBMMMMMMMM','MBBBBBBBMMMMMMMMM','.MMBBMMMMMMMMMMM.','...MMMMMMMMMMM...','......MMMMM......'],
 '미니 태극':['....BBBBBBB....','..BBBBBBBBBBB..','.BBBBBBBMMMMMM.','BBBBBBBBMMMMMMM','.BBBBBBMMMMMMM.','..MMMMMMMMMMM..','....MMMMMMM....']
 };
 /* 추천 디자인(35×11 보드 전체) */
@@ -258,6 +259,7 @@ const N={
 '양띠 새해':()=>compose([['큰 양',3,1]],[[4,27,'HAPPY'],[6,27,'2027!']]),
 '복주머니':()=>compose([['복주머니',13,2]],[[8,10,'HAPPY NEW YEAR!']]),
 '창살문 WELCOME KOREA':()=>compose([['창살문',0,0]],[[4,23,'WELCOME'],[6,24,'KOREA']]),
+'태극 WELCOME KOREA':()=>compose([['중간 태극',1,1]],[[4,23,'WELCOME'],[6,24,'KOREA']]),
 '구름 위 해돋이':()=>SUNRISE.map(r=>[...r].map(ch=>ch==='.'?'K':ch)),
 '구름 해돋이 2027':()=>{const g=SUNRISE.map(r=>[...r].map(ch=>ch==='.'?'K':ch));[...'HAPPY 2027'].forEach((ch,i)=>{if(ch!==' ')g[1][12+i]='#'+ch});return g},
 '새해 해돋이':()=>compose([['해돋이',13,4]],[[2,10,'HAPPY NEW YEAR!']]).map((r,y)=>y===8?r.map((v,x)=>x>=10&&x<=24?'W':v):r)
