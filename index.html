@@ -461,7 +461,7 @@ $('loadCode').onclick=()=>{try{const d=JSON.parse($('code').value);
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)}
 function syncInputs(){$('cols').value=C;$('rows').value=R}
 
-if(!load()){G=current();zoom=Math.max(10,Math.min(24,Math.floor((Math.min(window.innerWidth,1240)-90)/(C*1.39))))}
+if(!load()){G=D['트리 한 그루']();zoom=Math.max(10,Math.min(24,Math.floor((Math.min(window.innerWidth,1240)-90)/(C*1.39))))}
 syncInputs();$('zoom').value=zoom;document.documentElement.style.setProperty('--c',zoom+'px');build();
 }
 </script>
