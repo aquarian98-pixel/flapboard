@@ -215,6 +215,9 @@ const P={
 '홀리':['.M..B..M.','MM.BBB.MM','MMM.B.MMM','.MM...MM.','..M...M..'],
 '별 장식':['..W..','WWWWW','.WWW.','..W..','..W..'],
 '미니 양초':['..W..','..M..','.BBB.','.BBB.','BBBBB'],
+'칵테일':['WWWWWWWWWWW','.WMMMMMMMW.','..WMMMBMW..','...WMMMW...','....WMW....','.....W.....','.....W.....','.....W.....','...WWWWW...'],
+'미니 칵테일':['WWWWWWW','.WMMBW.','..WMW..','...W...','..WWW..'],
+'미니 에스프레소 마티니':['WWBWBWW','.BBBBB.','..BBB..','...W...','..WWW..'],
 '태극':['.......BBBBBBBBB.......','....BBBBBBBBBBBBBBB....','..BBBBBBBBBBBBBBBBBBB..','.BBBBBBBBBBBBMMMMMMMMB.','BBBBBBBBBBBBMMMMMMMMMMB','BBBBBBBBBBBBMMMMMMMMMMM','MBBBBBBBBBBMMMMMMMMMMMM','.MBBBBBBBBMMMMMMMMMMMM.','..MMMMMMMMMMMMMMMMMMM..','....MMMMMMMMMMMMMMM....','.......MMMMMMMMM.......'],
 '미니 태극':['....BBBBBBB....','..BBBBBBBBBBB..','.BBBBBBBMMMMMM.','BBBBBBBBMMMMMMM','.BBBBBBMMMMMMM.','..MMMMMMMMMMM..','....MMMMMMM....']
 };
@@ -239,6 +242,9 @@ const D={
 '눈 내리는 밤':()=>compose([['큰 눈송이',13,0],['작은 눈송이',3,2],['작은 눈송이',28,3],['작은 눈송이',5,8],['작은 눈송이',26,8]],[[5,12,'LET IT SNOW']]),
 '양말 가랜드':()=>{const xs=[1,8,15,22,29],g=compose(xs.map((x,i)=>['미니 양말',x,2+i%2,false,i%2?{B:'M'}:null]),[[9,10,'MERRY CHRISTMAS']]);
   for(let x=0;x<35;x++)g[0][x]='M';xs.forEach((x,i)=>{for(let y=1;y<2+i%2;y++)g[y][x+1]='W'});return g},
+'칵테일 건배':()=>compose([['칵테일',1,1],['칵테일',23,1,true,{M:'B',B:'M'}]],[[4,14,'CHEERS!'],[6,12,'MERRY X-MAS']]),
+'커피 마티니 플라이트':()=>{const g=compose([['미니 에스프레소 마티니',6,1],['미니 에스프레소 마티니',14,1],['미니 에스프레소 마티니',22,1]],[[7,15,'리저브도산'],[9,12,'커피 마티니 플라이트']]);
+  g[1][16]='W';g[1][18]='W';g[0][17]='W';g[1][27]='M';g[1][28]='M';return g},
 '루돌프와 선물':()=>compose([['루돌프 얼굴',2,1],['미니 선물',27,5],['작은 별',22,2]],[[8,15,'JOY!']])
 };
 const DIG={'2':['WWWWW','....W','WWWWW','W....','WWWWW'],'0':['WWWWW','W...W','W...W','W...W','WWWWW'],'7':['WWWWW','....W','...W.','..W..','..W..']};
