@@ -215,6 +215,8 @@ const P={
 '홀리':['.M..B..M.','MM.BBB.MM','MMM.B.MMM','.MM...MM.','..M...M..'],
 '별 장식':['..W..','WWWWW','.WWW.','..W..','..W..'],
 '미니 양초':['..W..','..M..','.BBB.','.BBB.','BBBBB'],
+'구름':['....WWW......','..WWWWWW.WW..','.WWWWWWWWWWW.','WWWWWWWWWWWWW'],
+'작은 구름':['....WWW...','.WWWWWWWW.','WWWWWWWWWW'],
 '칵테일':['WWWWWWWWWWW','.WMMMMMMMW.','..WMMMBMW..','...WMMMW...','....WMW....','.....W.....','.....W.....','.....W.....','...WWWWW...'],
 '미니 칵테일':['WWWWWWW','.WMMBW.','..WMW..','...W...','..WWW..'],
 '미니 에스프레소 마티니':['WWBWBWW','.BBBBB.','..BBB..','...W...','..WWW..'],
@@ -248,11 +250,14 @@ const D={
 '루돌프와 선물':()=>compose([['루돌프 얼굴',2,1],['미니 선물',27,5],['작은 별',22,2]],[[8,15,'JOY!']])
 };
 const DIG={'2':['WWWWW','....W','WWWWW','W....','WWWWW'],'0':['WWWWW','W...W','W...W','W...W','WWWWW'],'7':['WWWWW','....W','...W.','..W..','..W..']};
+const SUNRISE=['....WWW............................','..WWWWWW.WW..................WWW...','.WWWWWWWWWWW..............WWWWWWWW.','WWWWWWWWWWWWW....W.......WWWWWWWWWW','............W.........W............','........W...BBBBBBBBBBB...W........','..........BBBBBBBBBBBBBBB..........','......WWWWBBBBBBBBBBBBBBBB.WW......','.....WWWWWWWWBBBBBBBBBBBWWWWWWW....','MMMMMMMMMMMMWMWMWMWMWMWMMMMMMMMMMMM','.MMM.MMM.MMM.MWMWMWMWMMM.MMM.MMM.MM'];
 const N={
 'HAPPY NEW YEAR':()=>compose([['불꽃',2,3],['불꽃',26,3,false,{W:'B',M:'W'}]],[[4,10,'HAPPY NEW YEAR!'],[6,15,'2027']]),
 '2027 숫자':()=>{const g=compose([],[[8,10,'HAPPY NEW YEAR!']]);[...'2027'].forEach((d,i)=>DIG[d].forEach((row,r)=>[...row].forEach((ch,c)=>{if(ch!=='.')g[2+r][6+i*6+c]=i===3?'M':ch})));return g},
 '양띠 새해':()=>compose([['큰 양',3,1]],[[4,27,'HAPPY'],[6,27,'2027!']]),
 '복주머니':()=>compose([['복주머니',13,2]],[[8,10,'HAPPY NEW YEAR!']]),
+'구름 위 해돋이':()=>SUNRISE.map(r=>[...r].map(ch=>ch==='.'?'K':ch)),
+'구름 해돋이 2027':()=>{const g=SUNRISE.map(r=>[...r].map(ch=>ch==='.'?'K':ch));[...'HAPPY 2027'].forEach((ch,i)=>{if(ch!==' ')g[1][14+i]='#'+ch});return g},
 '새해 해돋이':()=>compose([['해돋이',13,4]],[[2,10,'HAPPY NEW YEAR!']]).map((r,y)=>y===8?r.map((v,x)=>x>=10&&x<=24?'W':v):r)
 };
 /* 사진 속 현재 보드(35×11) */
