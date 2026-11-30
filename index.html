@@ -368,7 +368,7 @@ board.addEventListener('pointerdown',e=>{if(tool==='move')return;const el=cellAt
   if(tool==='drag'){const i=hit(r,c);if(i<0){sel=-1;paint();return}
     push();objs.push(objs.splice(i,1)[0]);sel=objs.length-1;showCut(O());drag={r0:r,c0:c,x:O().x,y:O().y,moved:false};paint();return}
   if(tool==='wand'||tool==='erase'){push();down=true;last='';act(el);return}
-  if(tool==='text'){const s=[...$('txt').value];if(!s.length)return toast('넣을 글자를 먼저 쓰세요');push();
+  if(tool==='text'){if(/[ᄀ-ᇿ㄰-㆏가-힯]/.test($('txt').value))return toast('보드에는 한글 플랩이 없어요 · 영문·숫자·기호만 올릴 수 있어요');const s=[...$('txt').value];if(!s.length)return toast('넣을 글자를 먼저 쓰세요');push();
     addObj('글자 “'+$('txt').value+'”',[s.map(ch=>ch===' '?'.':'#'+ch)],c,r,'text');return}
   push();down=true;last='';act(el)});
 window.addEventListener('pointermove',e=>{
